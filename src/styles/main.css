@@ -1,0 +1,355 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --bg-panel: #16213e;
+  --bg-card: #0f3460;
+  --text: #e0e0e0;
+  --text-muted: #8899aa;
+  --accent: #e94560;
+  --accent-soft: #533483;
+  --link-color: rgba(233, 69, 96, 0.5);
+  --link-hover: rgba(233, 69, 96, 0.9);
+  --node-fill: #16213e;
+  --node-stroke: #533483;
+  --node-stroke-hover: #e94560;
+  --border: #2a2a4a;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+#scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#app > * {
+  pointer-events: auto;
+}
+
+/* Search panel */
+.search-panel {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  width: 340px;
+}
+
+.search-box {
+  display: flex;
+  height: 44px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px var(--shadow);
+  overflow: hidden;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  padding: 0 14px;
+  font-family: var(--font);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-btn:hover {
+  background: #c73550;
+}
+
+.help {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  padding: 0 4px;
+  min-height: 18px;
+}
+
+/* Thought bubbles bar */
+.thought-bubbles-bar {
+  position: fixed;
+  top: 12px;
+  left: 370px;
+  right: 60px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.bubble-btn {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.bubble-btn:hover {
+  background: var(--accent);
+}
+
+.bubble-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.bubble-tab {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.bubble-tab.active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--bg-card);
+}
+
+.bubble-tab .tab-close {
+  margin-left: 8px;
+  opacity: 0.5;
+  font-size: 11px;
+}
+
+.bubble-tab .tab-close:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Word detail sidebar */
+.word-detail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100%;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  box-shadow: -4px 0 20px var(--shadow);
+  z-index: 20;
+  padding: 20px;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.word-detail.hidden {
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.detail-close:hover {
+  color: var(--accent);
+}
+
+.word-detail h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  text-transform: capitalize;
+}
+
+.detail-section {
+  margin-bottom: 16px;
+}
+
+.detail-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.detail-section p, .detail-section ul {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.detail-section ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.detail-section li {
+  background: var(--bg-card);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+}
+
+.detail-section li:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* About link */
+.about-line {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 10;
+}
+
+.about-link {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 100;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.tooltip.visible {
+  opacity: 1;
+}
+
+/* SVG graph styles */
+#scene rect {
+  transition: stroke 0.2s, fill 0.2s;
+}
+
+#scene path {
+  transition: stroke 0.2s, opacity 0.2s;
+}
+
+#scene g.node {
+  cursor: pointer;
+}
+
+#scene g.node:hover rect,
+#scene g.node.hovered rect {
+  stroke: var(--node-stroke-hover);
+  stroke-width: 2.5;
+}
+
+#scene g.node.hovered text {
+  fill: var(--accent);
+}
+
+#scene path.hovered {
+  stroke: var(--link-hover) !important;
+  stroke-width: 2 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+@media (max-width: 700px) {
+  .search-panel {
+    width: calc(100% - 24px);
+  }
+  .thought-bubbles-bar {
+    left: 12px;
+    top: 70px;
+    right: 12px;
+  }
+  .word-detail {
+    width: 100%;
+  }
+}

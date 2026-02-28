@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordmap</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="search-panel">
+      <form id="search-form" class="search-box">
+        <input
+          id="search-input"
+          class="search-input"
+          type="text"
+          placeholder="Add a word..."
+          autofocus
+        />
+        <button type="submit" class="search-btn">Go</button>
+      </form>
+      <div id="status-line" class="help"></div>
+    </div>
+
+    <div id="thought-bubbles-bar" class="thought-bubbles-bar">
+      <button id="new-bubble-btn" class="bubble-btn" title="New thought bubble">+ Bubble</button>
+      <div id="bubble-tabs" class="bubble-tabs"></div>
+    </div>
+
+    <div id="word-detail" class="word-detail hidden">
+      <button id="detail-close" class="detail-close">&times;</button>
+      <h2 id="detail-word"></h2>
+      <div id="detail-definition" class="detail-section"></div>
+      <div id="detail-synonyms" class="detail-section"></div>
+      <div id="detail-antonyms" class="detail-section"></div>
+    </div>
+
+    <div class="about-line">
+      <a href="#" id="about-link" class="about-link">about</a>
+    </div>
+  </div>
+
+  <svg id="scene" xmlns="http://www.w3.org/2000/svg">
+    <g id="viewport">
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </g>
+  </svg>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,2 +1,4 @@
 .env
 .firecrawl/
+node_modules/
+dist/
